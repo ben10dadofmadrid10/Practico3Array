@@ -1,0 +1,62 @@
+<html>
+
+<head>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Serie de Arrays - Ejercicio 03</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+    <h2>🏷️ Arrays · Ejercicio 03: Valores pares desde el índice 1</h2>
+
+    <div class="instrucciones">
+      <h3>📋 Instrucciones</h3>
+      <p>Usando el array <code>[15, 8, 23, 42, 7, 99, 14, 33, 50, 61]</code>, 
+      recórrelo con un bucle <b>for</b> comenzando en el índice <b>1</b> (ignorando el primer valor).  
+      Muestra únicamente los <b>números pares</b>.</p>
+    </div>
+
+
+    <ul id="listaPares" class="lista"></ul>
+
+    <button id="btnEjecutar" class="btn" type="button">¡Mostrar pares desde índice 1!</button>
+
+    <footer>Curso de JavaScript · Enseñanza Media | Ejercicio de Arrays 03</footer>
+  </div>
+
+ 
+  <script>
+    function mostrarParesDesdeIndice1() {
+     
+      let numeros = [15, 8, 23, 42, 7, 99, 14, 33, 50, 61];
+
+      let lista = document.getElementById('listaPares');
+      lista.innerHTML = ""; 
+
+      console.log("mostrarParesDesdeIndice1(): iniciando recorrido desde índice 1");
+
+
+      for (let i = 1; i < numeros.length; i++) {
+        if (numeros[i] % 2 === 0) {
+          let item = document.createElement('li');
+          item.innerText = "Índice " + i + ": " + numeros[i];
+          item.classList.add('par');
+          lista.appendChild(item);
+          console.log("par encontrado → índice " + i + ", valor " + numeros[i]);
+        }
+      }
+
+      console.log("mostrarParesDesdeIndice1(): recorrido finalizado");
+    }
+
+    
+    let btnEjecutar = document.getElementById('btnEjecutar');
+    btnEjecutar.onclick = mostrarParesDesdeIndice1;
+
+   
+    console.log('Script cargado: botón #btnEjecutar enlazado a mostrarParesDesdeIndice1; listo para ejecutar.');
+  </script>
+</body>
+</html>
